@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MED MEMORY</title>
+<style>
+:root {
+  --pink:#f7dce8;
+  --mint:#d9f2e8;
+  --purple:#e9e1fa;
+  --cream:#fffaf4;
+  --dark:#51465d;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+header {
+  padding:24px 18px;
+  background:linear-gradient(120deg,var(--pink),var(--purple),var(--mint));
+  text-align:center;
+}
+header h1 {margin:0;font-size:30px;letter-spacing:2px}
+header p {margin:9px 0 0;font-size:14px}
+nav {
+  display:flex;
+  overflow-x:auto;
+  gap:8px;
+  padding:13px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+nav button {
+  border:0;
+  background:#f3edf8;
+  color:var(--dark);
+  padding:11px 15px;
+  border-radius:20px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+nav button.active {background:var(--mint)}
+main {max-width:850px;margin:auto;padding:18px}
+.panel {
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:17px;
+  box-shadow:0 4px 15px #78628a12;
+}
+h2 {font-size:21px}
+input,textarea,select {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #e7ddec;
+  border-radius:12px;
+  font:inherit;
+  color:var(--dark);
+  background:#fffdfd;
+}
+textarea {min-height:150px;resize:vertical}
+.primary {
+  border:0;
+  background:#c9eadc;
+  color:#385c50;
+  padding:13px 20px;
+  border-radius:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.secondary {
+  border:0;
+  background:#f4e5ef;
+  color:var(--dark);
+  padding:11px 15px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.hidden {display:none}
+.feature {
+  padding:15px;
+  margin:10px 0;
+  background:#fbf5fb;
+  border-radius:14px;
+}
+.card {
+  padding:25px;
+  min-height:130px;
+  background:linear-gradient(120deg,#f7e3ee,#e3f5ed);
+  border-radius:18px;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  margin:15px 0;
+}
+footer {text-align:center;padding:25px;color:#998ba2}
+.small {font-size:13px;color:#998ba2}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧠 MED MEMORY</h1>
+<p>Study smarter. Remember longer.</p>
+<p>✦ Your medical study companion ✦</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('lessons',this)">My Lessons</button>
+<button onclick="show('cards',this)">Flashcards</button>
+<button onclick="show('exam',this)">Exam Mode</button>
+<button onclick="show('mind',this)">Mind Maps</button>
+<button onclick="show('daily',this)">Daily Revision</button>
+</nav>
+
+<main>
+
+<section id="home">
+<div class="panel">
+<h2>🌷 Welcome to MED MEMORY!</h2>
+<p>Your smart space for medical learning and revision.</p>
+<div class="feature">📚 Add and organize your medical lessons.</div>
+<div class="feature">🧠 Discover useful memorization methods.</div>
+<div class="feature">🃏 Practice with Flashcards.</div>
+<div class="feature">📝 Test yourself with Exam Mode.</div>
+<div class="feature">🌱 Build your daily revision habit.</div>
+</div>
+<div class="panel">
+<h2>📊 Your Study Space</h2>
+<p id="lessonCount">0 lessons saved</p>
+<button class="primary" onclick="show('lessons',document.querySelectorAll('nav button')[1])">Add a lesson →</button>
+</div>
+</section>
+
+<section id="lessons" class="hidden">
+<div class="panel">
+<h2>📚 Add a New Lesson</h2>
+<input id="lessonTitle" placeholder="Lesson title">
+<textarea id="lessonText" placeholder="Paste your medical lesson here..."></textarea>
+<button class="primary" onclick="saveLesson()">Save Lesson</button>
+</div>
+<div class="panel">
+<h2>✨ Study Method Suggestion</h2>
+<p>Choose a saved lesson to discover suggested revision methods.</p>
+<div id="suggestion">Your suggestions will appear here.</div>
+</div>
+<div class="panel">
+<h2>My Saved Lessons</h2>
+<div id="lessonList"></div>
+</div>
+</section>
+
+<section id="cards" class="hidden">
+<div class="panel">
+<h2>🃏 Flashcards</h2>
+<p>Select a lesson to create practice cards from its text.</p>
+<select id="cardLesson" onchange="makeCards()"></select>
+<div class="card" id="flashcard">Your flashcard will appear here.</div>
+<button class="secondary" onclick="flipCard()">Show Answer</button>
+<button class="primary" onclick="nextCard()">Next Card →</button>
+<p id="cardProgress" class="small"></p>
+</div>
+</section>
+
+<section id="exam" class="hidden">
+<div class="panel">
+<h2>📝 Exam Mode</h2>
+<p>Test your understanding of your saved lessons.</p>
+<select id="examLesson" onchange="makeQuiz()"></select>
+<div id="quizArea">Choose a lesson to begin.</div>
+</div>
+</section>
+
+<section id="mind" class="hidden">
+<div class="panel">
+<h2>🌈 Mind Maps</h2>
+<p>Generate a simple visual outline from your lesson.</p>
+<select id="mindLesson" onchange="makeMind()"></select>
+<div id="mindResult"></div>
+</div>
+</section>
+
+<section id="daily" class="hidden">
+<div class="panel">
+<h2>🌱 Daily Revision</h2>
+<p>A little revision every day makes a big difference!</p>
+<div id="dailyResult">Add lessons to start your revision journey.</div>
+<button class="primary" onclick="dailyRevision()">Start Revision</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+MED MEMORY · Learn • Remember • Succeed 💗
+</footer>
+
+<script>
+let lessons=JSON.parse(localStorage.getItem('medLessons')||'[]');
+let cards=[];
+let cardIndex=0;
+let showingAnswer=false;
+let quizIndex=0;
+let score=0;
+let questions=[];
+
+function saveData(){
+ localStorage.setItem('medLessons',JSON.stringify(lessons));
+}
+
+function show(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ refresh();
+}
+
+function saveLesson(){
+ const title=document.getElementById('lessonTitle').value.trim();
+ const content=document.getElementById('lessonText').value.trim();
+ if(!title||!content){alert('Please enter a title and lesson text.');return;}
+ lessons.push({title,content});
+ saveData();
+ document.getElementById('lessonTitle').value='';
+ document.getElementById('lessonText').value='';
+ refresh();
+ alert('Lesson saved successfully! 💗');
+}
+
+function refresh(){
+ document.getElementById('lessonCount').textContent=lessons.length+' lessons saved';
+ const list=document.getElementById('lessonList');
+ list.innerHTML='';
+ lessons.forEach((l,i)=>{
+  const div=document.createElement('div');
+  div.className='feature';
+  const title=document.createElement('b');
+  title.textContent=l.title;
+  const del=document.createElement('button');
+  del.className='secondary';
+  del.textContent='Delete';
+  del.style.float='right';
+  del.onclick=()=>{if(confirm('Delete this lesson?')){lessons.splice(i,1);saveData();refresh();}};
+  div.append(title,del);
+  list.appendChild(div);
+ });
+ ['cardLesson','examLesson','mindLesson'].forEach(id=>{
+  const sel=document.getElementById(id);
+  const old=sel.value;
+  sel.innerHTML='<option value="">Choose a lesson</option>';
+  lessons.forEach((l,i)=>{
+   const op=document.createElement('option');
+   op.value=i;op.textContent=l.title;sel.appendChild(op);
+  });
+  if(old!=='' && lessons[old])sel.value=old;
+ });
+}
+
+function analyze(){
+ const i=document.getElementById('cardLesson').value;
+ if(i==='')return;
+ const text=lessons[i].content.toLowerCase();
+ let methods=[];
+ if(text.length>1500)methods.push('🗺️ Mind Maps: organize long topics into smaller branches.');
+ if(/definition|defined|types|classification|stages/.test(text))methods.push('🃏 Flashcards: memorize definitions and classifications.');
+ if(/mechanism|pathway|process|steps/.test(text))methods.push('🔄 Flowcharts: understand mechanisms and sequences.');
+ methods.push('📝 Exam Mode: test your understanding.');
+ methods.push('🔁 Daily Revision: review the lesson regularly.');
+ document.getElementById('suggestion').innerHTML=methods.map(m=>'<div class="feature">'+m+'</div>').join('');
+}
+
+function makeCards(){
+ const i=document.getElementById('cardLesson').value;
+ if(i==='')return;
+ const lines=lessons[i].content.split(/[\n.!?]+/).map(x=>x.trim()).filter(x=>x.length>25);
+ cards=lines.map((x,n)=>({q:'What should you remember from point '+(n+1)+'?',a:x}));
+ cardIndex=0;showingAnswer=false;
+ analyze();displayCard();
+}
+
+function displayCard(){
+ if(!cards.length)return;
+ document.getElementById('flashcard').textContent=showingAnswer?cards[cardIndex].a:cards[cardIndex].q;
+ document.getElementById('cardProgress').textContent='Card '+(cardIndex+1)+' of '+cards.length;
+}
+
+function flipCard(){
+ if(!cards.length)return;
+ showingAnswer=!showingAnswer;
+ displayCard();
+}
+
+function nextCard(){
+ if(!cards.length)return;
+ cardIndex=(cardIndex+1)%cards.length;
+ showingAnswer=false;displayCard();
+}
+
+function makeMind(){
+ const i=document.getElementById('mindLesson').value;
+ if(i==='')return;
+ const words=lessons[i].content.split(/[\n.!?]+/).map(x=>x.trim()).filter(x=>x.length>10);
+ document.getElementById('mindResult').innerHTML='<div class="card">🧠 '+escapeHTML(lessons[i].title)+'</div>'+words.map(x=>'<div class="feature">↳ '+escapeHTML(x)+'</div>').join('');
+}
+
+function makeQuiz(){
+ const i=document.getElementById('examLesson').value;
+ if(i==='')return;
+ questions=lessons[i].content.split(/[\n.!?]+/).map(x=>x.trim()).filter(x=>x.length>25);
+ quizIndex=0;score=0;
+ if(!questions.length){document.getElementById('quizArea').textContent='Not enough text for a quiz.';return;}
+ displayQuestion();
+}
+
+function displayQuestion(){
+ const q=questions[quizIndex];
+ document.getElementById('quizArea').innerHTML=
+ '<div class="feature"><b>Question '+(quizIndex+1)+'/'+questions.length+'</b><p>Which statement is included in your lesson?</p><p>'+escapeHTML(q)+'</p></div><button class="primary" onclick="revealQuestion()">Reveal Answer</button><div id="answer"></div>';
+}
+
+function revealQuestion(){
+ document.getElementById('answer').innerHTML='<div class="feature">'+escapeHTML(questions[quizIndex])+'</div><button class="primary" onclick="nextQuestion()">Next →</button>';
+}
+
+function nextQuestion(){
+ quizIndex++;
+ if(quizIndex>=questions.length){
+  document.getElementById('quizArea').textContent='You completed the review! 🎉';
+ }else displayQuestion();
+}
+
+function dailyRevision(){
+ if(!lessons.length){document.getElementById('dailyResult').textContent='Add a lesson first!';return;}
+ const index=new Date().getDate()%lessons.length;
+ document.getElementById('dailyResult').innerHTML='<div class="feature"><b>🌷 Today’s lesson:</b><p>'+escapeHTML(lessons[index].title)+'</p><p>'+escapeHTML(lessons[index].content.slice(0,500))+'</p></div>';
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+refresh();
+</script>
+</body>
+  </html>
+  
